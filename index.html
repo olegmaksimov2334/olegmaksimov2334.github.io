@@ -240,30 +240,19 @@ function ad(s,n){var d=pr(s);d.setDate(d.getDate()+n);return ds(d)}
 function df(a,b){return Math.round((pr(a)-pr(b))/864e5)}
 function save(){S._t=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(window.pushSoon)pushSoon()}
 var today=ds(new Date());
-if(S.taskScheduleVersion!==5){S.taskCycleStart=S.start||today;S.taskScheduleVersion=5;if(S.signed==null)S.signed=1;save()}
+if(S.taskScheduleVersion!==6){S.taskCycleStart=S.start||today;S.taskScheduleVersion=6;if(S.signed==null)S.signed=1;save()}
 if(!S.start){S.start=today;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function ci(){return Math.min(Math.max(df(today,S.start),0),89)}
 var ACTIVE_TASKS=H.map(function(x){return x.id});
 function taskPhaseAt(d){
   var base=S.taskCycleStart||S.start||today,target=Math.max(0,df(d,base));
-  if(target<7)return {rest:true,phase:target,activeDay:0};
-  var cursor=7,activeLen=14,activeBefore=0,choices=S.taskChoices||{};
-  for(var guard=0;guard<1000;guard++){
-    var boundary=cursor+activeLen;
-    if(target<boundary)return {rest:false,phase:target-cursor,activeDay:activeBefore+target-cursor,activeStart:cursor,activeLen:activeLen,decision:boundary};
-    var choice=choices[ad(base,boundary)];
-    if(choice==='extend'){
-      cursor=boundary;activeBefore+=activeLen;activeLen=7;
-    }else{
-      if(target<boundary+7)return {rest:true,phase:target-boundary,activeDay:activeBefore+activeLen};
-      cursor=boundary+7;activeBefore+=activeLen;activeLen=14;
-    }
-  }
-  return {rest:false,phase:0,activeDay:target};
+  if(target<7)return {rest:true,phase:target,activeDay:0,activeLen:0,decision:null};
+  var activeDay=target-7;
+  return {rest:false,phase:activeDay%7,activeDay:activeDay,activeStart:7,activeLen:7,decision:null};
 }
 function cyclePhaseAt(d){var p=taskPhaseAt(d);return p.rest?14+p.phase:p.phase}
 function isRestWeek(d){return taskPhaseAt(d).rest}
-function pendingTaskDecision(d){var p=taskPhaseAt(d);if(p.rest||!p.decision)return null;var key=ad(S.taskCycleStart||S.start||today,p.decision);return df(key,d)===1?key:null}
+function pendingTaskDecision(d){return null}
 function isTierManual(){return false}
 function tierKeyAt(d){return isRestWeek(d)?'rest':'active'}
 function curTierKey(){return tierKeyAt(today)}
@@ -1615,7 +1604,7 @@ function habitTitle(id){for(var i=0;i<H.length;i++)if(H[i].id===id)return H[i].t
 function tierOpen(){$('tier').classList.add('on');$('tier').scrollTop=0;tierRender()}
 function tierRender(){
   var p=taskPhaseAt(today),rest=p.rest,ids=coreIdsAt(today),stage=Math.floor((p.activeDay||0)/7)+1;
-  var h='<div class="en" style="border:2px solid '+(rest?'#a78bfa88':'#25f4eeaa')+';background:#0d1420"><b style="font-size:18px;color:'+(rest?'#c4b5fd':'#25f4ee')+'">'+(rest?'🛌 Неделя отдыха · день '+(p.phase+1)+' из 7':'⚡ Этап '+stage+' · '+ids.length+' главных задач')+'</b><div style="font-size:14.5px;margin-top:7px;line-height:1.45">Первая неделя — отдых. Затем идут 14 дней челленджа: в первую неделю главные — «Без порно» и «Без дрочки», во вторую добавятся ещё две задачи. В конце двух недель приложение спросит: продлить челлендж ещё на 7 дней или взять неделю отдыха. Все задачи остаются на экране; во время отдыха они необязательны.</div></div>';
+  var h='<div class="en" style="border:2px solid #25f4eeaa;background:#0d1420"><b style="font-size:18px;color:#25f4ee">⚡ Этап '+stage+' · '+ids.length+' главных задач</b><div style="font-size:14.5px;margin-top:7px;line-height:1.45">Челлендж идёт каждый день, недель отдыха нет. Все задачи показаны на главном экране; каждые 7 дней ещё две становятся главными. Открой приложение в любой день — сегодняшние задачи уже ждут на экране.</div></div>';
   h+='<div class="lb" style="max-width:none;margin-top:10px">'+(rest?'Все задачи необязательны на отдыхе':'Главные выделены, остальные доступны без давления')+'</div>';
   orderedHabitsAt(today).forEach(function(it){var main=ids.indexOf(it.id)>-1;h+='<div class="rcard '+(main?'on':'')+'"><b>'+(main?'🔥 ':'○ ')+esc(it.t)+'</b><small style="display:block;opacity:.75">'+(main?'Главная задача этапа':'Необязательная')+'</small></div>'});
   $('tierbody').innerHTML=h;
