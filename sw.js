@@ -1,8 +1,9 @@
 /* 90 дней — service worker: офлайн-режим для иконки на домашнем экране */
-var CACHE = 'ch90-shell-v42';
+var CACHE = 'ch90-shell-v43';
 var SHELL = [
   './',
   './index.html',
+  './archive.html',
   './bible-data.js',
   './manifest.webmanifest',
   './fonts.css',
