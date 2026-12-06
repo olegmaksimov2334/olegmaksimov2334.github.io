@@ -7,11 +7,11 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="90 дней">
+<meta name="apple-mobile-web-app-title" content="Алхимия">
 <link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
-<title>90 дней</title>
+<title>Алхимия возвращения</title>
 <link rel="stylesheet" href="fonts.css">
 <style>
 *{box-sizing:border-box}
@@ -198,10 +198,45 @@ button{font-family:inherit}
 .hinfo{line-height:1.12;min-width:68px}
 .hinfo b{display:block;font:400 18px 'Russo One',sans-serif}
 .hinfo span{display:block;font-size:13.5px;font-weight:600;color:#fff}
-.hinfo small{display:block;font-size:11.5px;opacity:.75;margin-top:1px;white-space:nowrap}</style>
+.hinfo small{display:block;font-size:11.5px;opacity:.75;margin-top:1px;white-space:nowrap}/* THE ALCHEMY ROOM — tactile editorial redesign */
+:root{--ink:#090b0d;--paper:#ece4d2;--copper:#bd8752;--mint:#91bca6;--muted:#8d8b82}
+html,body{background:var(--ink)!important;color:var(--paper)!important;font-family:Georgia,'Times New Roman',serif!important}
+#cards{background:var(--ink)!important;color:var(--paper)!important;font-family:Georgia,'Times New Roman',serif!important;scroll-snap-type:y mandatory}
+.hud{background:linear-gradient(#090b0df5,#090b0d00)!important;font-family:Georgia,serif!important;padding:calc(env(safe-area-inset-top,0px) + 12px) 15px 12px!important}
+.chip{background:#141714e8!important;border:1px solid #bd875255!important;color:var(--paper)!important;border-radius:3px!important;font:13px Georgia,serif!important;letter-spacing:.04em;padding:7px 10px!important}
+.chip.hot{background:#773d2c!important;border-color:#bd8752!important}
+.xb{height:2px!important;background:#ffffff20!important;border-radius:0!important}.xb i{background:linear-gradient(90deg,#bd8752,#91bca6)!important}
+.segs{gap:4px!important}.segs b{height:2px!important;background:#ffffff24!important;border-radius:0!important}.segs b.d{background:#bd8752!important}.segs b.cur{box-shadow:0 0 0 2px #bd875255!important}
+.cd{background:#0b0e0d!important;scroll-snap-align:start!important;font-family:Georgia,serif!important;color:var(--paper)!important;justify-content:center!important;padding:108px 25px 76px!important}
+.cd:before{inset:0!important;filter:none!important;opacity:.75!important;background:radial-gradient(ellipse at 50% 38%,#263b32 0%,#101713 27%,#0b0e0d 68%)!important;animation:none!important}
+.cd:nth-child(even):before{background:radial-gradient(ellipse at 50% 38%,#382a20 0%,#19140f 29%,#0b0e0d 70%)!important}
+.cd>*{z-index:1}.pill{border:1px solid #bd875266!important;border-radius:2px!important;background:#121713!important;color:#d6ad7c!important;font:11px Georgia,serif!important;letter-spacing:.15em;text-transform:uppercase;padding:7px 10px!important}
+.cd h3{font:normal clamp(24px,7vw,38px)/1.02 Georgia,serif!important;letter-spacing:.025em;text-transform:none!important;color:#f0e6d2!important;margin:14px 0 10px!important;max-width:400px}
+.tip{font:16px/1.5 Georgia,serif!important;color:#c7c1b2!important;background:#101512!important;border:1px solid #bd875226!important;border-radius:2px!important;max-width:370px!important;padding:12px 15px!important}
+.em{width:116px!important;height:116px!important;background:radial-gradient(circle,#35473b,#131a15 65%)!important;border:1px solid #bd875288!important;box-shadow:0 0 70px #bd87521a!important;margin:20px 0 9px!important}
+.em:before{inset:-8px!important;opacity:.55;animation:spin 24s linear infinite!important}.em svg{filter:drop-shadow(0 0 7px #bd875255)!important}
+.go{width:min(34vw,132px)!important;height:min(34vw,132px)!important;border:1px solid #d6ad7c!important;background:radial-gradient(circle at 42% 32%,#546c59,#263b31 60%,#17241d)!important;box-shadow:inset 0 0 30px #d6ad7c16,0 0 34px #91bca61c!important;animation:none!important;font:15px Georgia,serif!important;letter-spacing:.08em!important;text-transform:uppercase!important}
+.go:after{content:'✧';position:absolute;inset:0;display:grid;place-items:center;font-size:30px;color:#e4c49c;opacity:.78;pointer-events:none}.go{color:transparent!important}.go:active{transform:scale(.96)}.cd.ok .go{background:radial-gradient(circle,#557b61,#23392c)!important;border-color:#91bca6!important}
+.xp,.rail,.cap,.lg{font-family:Georgia,serif!important;color:#a8a293!important;font-size:13px!important}.rail span{background:#171b17!important;border:1px solid #bd875233!important}.missionline{background:#111612!important;border:1px solid #bd875255!important;border-radius:2px!important;font:13px Georgia,serif!important}.missionline b{color:#d6ad7c!important}
+.qbtn,.cta,.cta.alt,.go:not(#open):not(#open_save){font-family:Georgia,serif!important}.cta{background:#31473a!important;box-shadow:0 3px 0 #17271e!important;border-radius:2px!important;font:15px Georgia,serif!important;letter-spacing:.04em}.cta.alt{background:#171b17!important;box-shadow:0 3px 0 #101310!important;border:1px solid #bd875255!important;color:#e1d5c1!important}
+.chest{color:#d4ad7d!important;filter:sepia(.35)}.mini i{border-radius:2px!important;background:#ffffff0d!important}.mini i.f,.sg button.f{background:#658d76!important;color:#0a110d!important}.mini i.r,.sg button.r{background:#714d88!important}.mini i.n{outline:1px solid #bd8752!important;outline-offset:0!important}.mini i.u{opacity:.3!important}
+.sg button{border-radius:2px!important;background:#181a17!important;font-family:Georgia,serif!important}.sg button.sel{outline:1px solid #bd8752!important}.sg button.f{background:#658d76!important;color:#09100b!important}.sg button.p{background:#658d7666!important}
+.ov{background:#0c100df7!important;color:var(--paper)!important;font-family:Georgia,serif!important}.ov h3{font:normal 27px Georgia,serif!important;color:#e5c69c!important}.en,.wi,.fact{background:#111612!important;border:1px solid #bd875233!important;border-radius:2px!important;color:var(--paper)!important}.ov button,.tabs button{font-family:Georgia,serif!important;border-radius:2px!important}
+#win{background:radial-gradient(ellipse at 50% 30%,#294334,#090b0d 70%)!important;font-family:Georgia,serif!important}
+#alchemy-gate{position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;padding:24px;background:#080b09f4;color:#ece4d2;font-family:Georgia,serif;overflow:auto}
+#alchemy-gate.on{display:flex}#alchemy-gate .ag-card{width:min(100%,440px);padding:25px 22px;border:1px solid #bd875277;background:radial-gradient(ellipse at 50% 0%,#24352a,#0d110e 62%);box-shadow:0 20px 90px #000;position:relative}
+#alchemy-gate .ag-seal{width:108px;height:108px;margin:2px auto 18px;border:1px solid #bd8752;border-radius:50%;display:grid;place-items:center;position:relative;color:#dfbf92;font-size:42px;background:radial-gradient(circle,#26372b,#101511 69%)}
+#alchemy-gate .ag-seal:before,#alchemy-gate .ag-seal:after{content:'';position:absolute;border:1px solid #bd875255;inset:8px;transform:rotate(45deg)}#alchemy-gate .ag-seal:after{transform:rotate(0);inset:17px;border-radius:50%}
+#alchemy-gate .ag-kicker{text-align:center;color:#bd966b;font-size:11px;letter-spacing:.2em;text-transform:uppercase}#alchemy-gate h1{text-align:center;font-size:30px;font-weight:normal;margin:9px 0 8px;line-height:1.08}#alchemy-gate .ag-copy{text-align:center;color:#aaa899;font-size:15px;line-height:1.5;margin:0 auto 18px;max-width:330px}
+#alchemy-gate .ag-list{list-style:none;padding:0;margin:0 0 18px;border-top:1px solid #bd875233}.ag-list li{padding:10px 3px;border-bottom:1px solid #bd875222;font-size:15px;display:flex;gap:10px;align-items:center}.ag-list li b{color:#d6ad7c;font-weight:normal;font-size:11px;letter-spacing:.08em;text-transform:uppercase;min-width:76px}
+#alchemy-gate .ag-start{width:100%;padding:15px 12px;background:#304536;color:#f0e6d2;border:1px solid #91bca677;font:15px Georgia,serif;letter-spacing:.06em;cursor:pointer}#alchemy-gate .ag-later{display:block;margin:13px auto 0;background:none;border:0;color:#848579;font:13px Georgia,serif;padding:8px;cursor:pointer}
+@media(max-height:700px){#alchemy-gate .ag-card{padding:17px}.ag-seal{transform:scale(.82);margin:0 auto 7px!important}#alchemy-gate h1{font-size:25px}}
+
+</style>
 </head>
 <body>
 <div id="feed"><div class="hud"><div class="r1"><span class="chip" id="lv"></span><div class="xb"><i id="xi"></i></div><span class="chip" id="sk"></span><button class="chip hot" id="sosb">Помощь</button><button class="chip" id="days" aria-label="Дни"></button><button class="chip" id="wayb" aria-label="Мой путь"></button></div><div class="segs" id="segs"></div></div><div id="cards"></div>
+<div id="alchemy-gate" role="dialog" aria-modal="true"><div class="ag-card"><div class="ag-seal">✧</div><div class="ag-kicker">Лаборатория возвращения · сегодняшний цикл</div><h1>С чего начнётся твой день?</h1><p class="ag-copy">Не обещание на всю жизнь. Только сегодняшний опыт: выбери, что будешь превращать в действие.</p><ul class="ag-list" id="ag-list"></ul><button class="ag-start" id="ag-start">ЗАЖЕЧЬ ПЕЧЬ · ПЕРЕЙТИ К ЗАДАЧАМ</button><button class="ag-later" id="ag-later">Позже</button></div></div>
 <div id="win"><div id="wf"><svg viewBox="0 0 64 64"><path d="M32 3c3 14 20 20 20 37a20 20 0 0 1-40 0c0-8 5-13 8-19 2 6 6 8 8 8 0-10-2-17 4-26z" fill="#ff6a1a"/><path d="M32 30c1 7 9 10 9 18a9 9 0 0 1-18 0c0-5 3-7 5-11 1 3 3 4 4 4z" fill="#ffd23f"/></svg></div><h2 style="font:400 34px 'Russo One',sans-serif;margin:8px 0">День пройден!</h2><div id="wp" style="opacity:.85"></div><div class="tiles" id="tiles"></div><button class="cta" id="wb">Продолжить</button></div></div>
 <div class="ov" id="sos"><div class="pill">тянет — перехват желания</div><div class="stabs" id="stabs"></div><div class="sbox" id="sprot"></div><div class="br"><span id="bt">Вдох</span></div><div class="stt" id="st">10:00</div><div class="tip" id="sw" style="max-width:350px;font-size:16px"></div><button class="cta" id="sdone">Я справился (+15 XP)</button><button class="cta alt" id="sx">Закрыть</button></div>
 <div class="ov" id="sheet"><h3 id="sdt" style="font:400 26px 'Russo One',sans-serif;margin:0"></h3><div class="sg" id="sg"></div><div class="sl" id="sl"></div><button class="cta" id="shx">Готово</button></div>
@@ -1869,7 +1904,17 @@ $('humbody').onclick=function(e){
   }
 };
 
+function alchemyGateOpen(){
+  if(S.alchemyEntered===today)return;
+  var list=$('ag-list'),ids=coreIdsAt(today),all=orderedHabitsAt(today),html='';
+  all.forEach(function(it){var main=ids.indexOf(it.id)>-1;html+='<li><b>'+(main?'Главное':'В резерве')+'</b><span>'+esc(it.t)+'</span></li>'});
+  list.innerHTML=html;
+  $('ag-start').onclick=function(){S.alchemyEntered=today;save();$('alchemy-gate').classList.remove('on');$('cards').scrollTop=0};
+  $('ag-later').onclick=function(){$('alchemy-gate').classList.remove('on')};
+  $('alchemy-gate').classList.add('on');
+}
 feedRender();
+setTimeout(alchemyGateOpen,850);
 if(S.signed)setTimeout(entryOpen,120);
 (function(){
   if(!S._t){var ld=$('ld');if(ld){ld.style.display='grid';setTimeout(function(){ld.style.display='none'},3000)}}
