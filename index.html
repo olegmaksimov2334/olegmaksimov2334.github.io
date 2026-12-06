@@ -246,9 +246,7 @@ function ci(){return Math.min(Math.max(df(today,S.start),0),89)}
 var ACTIVE_TASKS=H.map(function(x){return x.id});
 function taskPhaseAt(d){
   var base=S.taskCycleStart||S.start||today,target=Math.max(0,df(d,base));
-  if(target<7)return {rest:true,phase:target,activeDay:0,activeLen:0,decision:null};
-  var activeDay=target-7;
-  return {rest:false,phase:activeDay%7,activeDay:activeDay,activeStart:7,activeLen:7,decision:null};
+  return {rest:false,phase:target%7,activeDay:target,activeStart:0,activeLen:7,decision:null};
 }
 function cyclePhaseAt(d){var p=taskPhaseAt(d);return p.rest?14+p.phase:p.phase}
 function isRestWeek(d){return taskPhaseAt(d).rest}
@@ -1604,7 +1602,7 @@ function habitTitle(id){for(var i=0;i<H.length;i++)if(H[i].id===id)return H[i].t
 function tierOpen(){$('tier').classList.add('on');$('tier').scrollTop=0;tierRender()}
 function tierRender(){
   var p=taskPhaseAt(today),rest=p.rest,ids=coreIdsAt(today),stage=Math.floor((p.activeDay||0)/7)+1;
-  var h='<div class="en" style="border:2px solid #25f4eeaa;background:#0d1420"><b style="font-size:18px;color:#25f4ee">⚡ Этап '+stage+' · '+ids.length+' главных задач</b><div style="font-size:14.5px;margin-top:7px;line-height:1.45">Челлендж идёт каждый день, недель отдыха нет. Все задачи показаны на главном экране; каждые 7 дней ещё две становятся главными. Открой приложение в любой день — сегодняшние задачи уже ждут на экране.</div></div>';
+  var h='<div class="en" style="border:2px solid #25f4eeaa;background:#0d1420"><b style="font-size:18px;color:#25f4ee">⚡ Этап '+stage+' · '+ids.length+' главных задач</b><div style="font-size:14.5px;margin-top:7px;line-height:1.45">Челлендж идёт каждый день, недель отдыха нет. День приложения определяется автоматически по текущей дате — вручную переключать дни не нужно. Все задачи показаны на главном экране; каждые 7 дней ещё две становятся главными.</div></div>';
   h+='<div class="lb" style="max-width:none;margin-top:10px">'+(rest?'Все задачи необязательны на отдыхе':'Главные выделены, остальные доступны без давления')+'</div>';
   orderedHabitsAt(today).forEach(function(it){var main=ids.indexOf(it.id)>-1;h+='<div class="rcard '+(main?'on':'')+'"><b>'+(main?'🔥 ':'○ ')+esc(it.t)+'</b><small style="display:block;opacity:.75">'+(main?'Главная задача этапа':'Необязательная')+'</small></div>'});
   $('tierbody').innerHTML=h;
